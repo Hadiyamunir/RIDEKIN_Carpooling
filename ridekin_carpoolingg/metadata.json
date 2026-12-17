@@ -1,0 +1,8 @@
+{
+  "name": "[APP NAME] — Karachi Carpooling",
+  "description": "Share the ride. Share the fuel. A practical fuel cost-sharing carpool app launching in Karachi for university students, office commuters, and women-only rides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

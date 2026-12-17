@@ -1,0 +1,3163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIDEKIN — Share the ride. Share the fuel. | Karachi Carpooling</title>
+  <meta name="description" content="Share the ride. Share the fuel. Daily fuel cost-sharing for Karachi commuters, university students, and women-only rides." />
+  <meta property="og:title" content="RIDEKIN — Share the ride. Share the fuel." />
+  <meta property="og:description" content="Daily fuel cost-sharing for Karachi commuters, university students, and women-only rides." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/jpeg" href="/assets/aistudio/Gemini_Generated_Image__1__96705b32.jpeg" />
+
+  <!-- Google Fonts: Sora (headings) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & PALETTE
+       Edit these CSS variables to restyle the entire landing page.
+       ========================================================================== */
+    :root {
+      /* Core Palette */
+      --ink: #0B3C49;      /* Deep teal: headings, dark contrast band, primary text on sun */
+      --teal: #12707F;     /* Secondary brand teal, interactive highlights, links */
+      --mint: #2EC4A6;     /* Success highlights, route markers, accents */
+      --sun: #FFB627;      /* Primary CTA and small directional accents */
+      --cream: #F8F6F1;    /* Primary page background */
+      --mist: #E4F2EF;     /* Soft cards & Women-only section surface */
+      --text: #14212B;     /* Body copy */
+
+      /* Derived Neutrals & Accessible Ink Tones */
+      --white: #FFFFFF;
+      --text-muted: #465764;
+      --teal-accessible: #0E5C69; /* Passes WCAG AA on cream & mist */
+      --mint-deep: #0F6E5D;       /* Accessible green text on light surfaces */
+      --error: #B42318;
+      --error-bg: #FEF3F2;
+      --border: rgba(11, 60, 73, 0.12);
+      --border-strong: rgba(11, 60, 73, 0.22);
+      --border-light: rgba(248, 246, 241, 0.18);
+
+      /* Typography */
+      --font-display: 'Sora', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-body: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+      /* Radii & Layout */
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --container-max: 1160px;
+      --nav-height: 72px;
+
+      /* Shadows (single-elevation restraint) */
+      --shadow-card: 0 12px 32px -12px rgba(11, 60, 73, 0.10);
+      --shadow-phone: 0 24px 48px -16px rgba(11, 60, 73, 0.20);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 20px);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--cream);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--ink);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Accessible Focus States */
+    :focus-visible {
+      outline: 3px solid var(--teal);
+      outline-offset: 3px;
+    }
+
+    .dark-band :focus-visible {
+      outline-color: var(--sun);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -100px;
+      z-index: 200;
+      background: var(--ink);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT & SHARED COMPONENTS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 32px;
+      }
+    }
+
+    .section {
+      position: relative;
+      padding-block: 64px;
+    }
+
+    @media (min-width: 960px) {
+      .section {
+        padding-block: 88px;
+      }
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--teal-accessible);
+      margin-bottom: 12px;
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 18px;
+      height: 3px;
+      border-radius: 2px;
+      background-color: var(--sun);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .section-lead {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      max-width: 58ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-sun {
+      background-color: var(--sun);
+      color: var(--ink);
+    }
+
+    .btn-sun:hover {
+      background-color: #f3a918;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--white);
+      border-color: var(--ink);
+    }
+
+    .btn-ink {
+      background-color: var(--ink);
+      color: var(--white);
+    }
+
+    .btn-ink:hover {
+      background-color: #0e4a5a;
+      transform: translateY(-1px);
+    }
+
+    /* Route Connector Divider Motif between sections */
+    .route-connector {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 36px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       4. STICKY NAVBAR
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background-color: rgba(248, 246, 241, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      overflow: hidden;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 255%;
+      height: 255%;
+      max-width: none;
+      transform: translate(-50%, -40.5%);
+      mix-blend-mode: multiply;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      padding-block: 6px;
+      border-bottom: 2px solid transparent;
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .nav-links a:hover {
+      color: var(--teal-accessible);
+      border-bottom-color: var(--sun);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .nav-cta-desktop {
+      display: none;
+      min-height: 40px;
+      padding: 9px 16px;
+      font-size: 0.875rem;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    @media (min-width: 980px) {
+      .nav-links {
+        display: flex;
+      }
+      .nav-cta-desktop {
+        display: inline-flex;
+      }
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      position: fixed;
+      inset: var(--nav-height) 0 auto 0;
+      z-index: 95;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 20px;
+      box-shadow: 0 18px 36px rgba(11, 60, 73, 0.14);
+    }
+
+    .mobile-menu[hidden] {
+      display: none;
+    }
+
+    .mobile-menu-list {
+      list-style: none;
+      margin: 0 0 16px 0;
+      padding: 0;
+      display: grid;
+      gap: 4px;
+    }
+
+    .mobile-menu-list a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 4px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu .btn {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding-block: 44px 56px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding-block: 64px 80px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 48px;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--teal-accessible);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 4.8vw, 3.75rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      max-width: 14ch;
+    }
+
+    .hero-subtext {
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 46ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hero-launch-note {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .hero-research-note {
+      margin-top: 6px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero Visual Stage: Route SVG + HTML/CSS Phone Mockup */
+    .hero-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 8px;
+      min-height: 410px;
+    }
+
+    .hero-route-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Hero Car Animation along SVG path */
+    .hero-car-mover {
+      offset-path: path("M 18 310 C 110 280, 150 110, 270 110 C 370 110, 395 255, 500 220");
+      offset-rotate: auto 0deg;
+      animation: driveAlongRoute 9s linear infinite;
+    }
+
+    @keyframes driveAlongRoute {
+      0% {
+        offset-distance: 0%;
+        opacity: 0;
+      }
+      8% {
+        opacity: 1;
+      }
+      92% {
+        opacity: 1;
+      }
+      100% {
+        offset-distance: 100%;
+        opacity: 0;
+      }
+    }
+
+    /* HTML/CSS Phone Mockup */
+    .phone-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 316px;
+      background: var(--ink);
+      border-radius: 34px;
+      padding: 12px;
+      box-shadow: var(--shadow-phone);
+      border: 1px solid rgba(11, 60, 73, 0.25);
+    }
+
+    .phone-screen {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 18px 16px 16px;
+      color: var(--text);
+    }
+
+    .phone-notch {
+      width: 84px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(11, 60, 73, 0.14);
+      margin: 0 auto 14px;
+    }
+
+    .phone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+
+    .phone-app-label {
+      font-family: var(--font-display);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .phone-time {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .ride-card-mini {
+      background: var(--mist);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .ride-stops {
+      position: relative;
+      display: grid;
+      gap: 14px;
+      padding-left: 22px;
+      margin-bottom: 14px;
+    }
+
+    .ride-stops::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 9px;
+      bottom: 9px;
+      width: 2px;
+      border-left: 2px dashed var(--teal);
+    }
+
+    .ride-stop {
+      position: relative;
+    }
+
+    .ride-stop::before {
+      content: "";
+      position: absolute;
+      left: -21px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+    }
+
+    .ride-stop.is-drop::before {
+      background: var(--sun);
+      border-color: var(--ink);
+    }
+
+    .ride-stop-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .ride-stop-place {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ride-fare-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(11, 60, 73, 0.12);
+      gap: 8px;
+    }
+
+    .ride-fare-people {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ride-fare-price {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--sun);
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .phone-driver-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 4px 2px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .phone-driver-name {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       6. HOW IT WORKS (Asymmetric 3-Step Route Band)
+       ========================================================================== */
+    .how-band {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .how-layout {
+      display: grid;
+      gap: 40px;
+    }
+
+    @media (min-width: 900px) {
+      .how-layout {
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 64px;
+        align-items: start;
+      }
+    }
+
+    .how-intro-svg {
+      margin-top: 28px;
+      max-width: 340px;
+    }
+
+    .steps-track {
+      position: relative;
+      display: grid;
+      gap: 24px;
+      padding-left: 28px;
+    }
+
+    .steps-track::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 16px;
+      bottom: 24px;
+      width: 2px;
+      background-image: linear-gradient(to bottom, var(--teal) 55%, transparent 55%);
+      background-size: 2px 12px;
+      background-repeat: repeat-y;
+    }
+
+    .step-item {
+      position: relative;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .step-pin {
+      position: absolute;
+      left: -28px;
+      top: 24px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--white);
+    }
+
+    .step-item h3 {
+      font-size: 1.125rem;
+      margin-bottom: 6px;
+    }
+
+    .step-item p {
+      color: var(--text-muted);
+      font-size: 0.96875rem;
+    }
+
+    /* ==========================================================================
+       7. FAIR FUEL SPLIT (Interactive Calculator)
+       ========================================================================== */
+    .calc-grid {
+      display: grid;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 920px) {
+      .calc-grid {
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 56px;
+      }
+    }
+
+    .calc-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 600px) {
+      .calc-box {
+        padding: 32px;
+      }
+    }
+
+    .calc-controls {
+      display: grid;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .input-currency-wrap {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--cream);
+      overflow: hidden;
+      transition: border-color 160ms var(--ease-out);
+    }
+
+    .input-currency-wrap:focus-within {
+      border-color: var(--teal);
+      background: var(--white);
+    }
+
+    .input-prefix {
+      padding: 0 14px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--ink);
+      border-right: 1px solid var(--border);
+      height: 48px;
+      display: grid;
+      place-items: center;
+    }
+
+    .calc-input {
+      width: 100%;
+      height: 48px;
+      padding: 8px 14px;
+      border: 0;
+      background: transparent;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-input:focus {
+      outline: none;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--cream);
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      min-height: 42px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .seg-btn:hover {
+      background: rgba(11, 60, 73, 0.06);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .calc-results {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.96875rem;
+    }
+
+    .calc-row-label {
+      color: var(--text-muted);
+    }
+
+    .calc-row-val {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .calc-highlight {
+      margin-top: 4px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--mist);
+      display: grid;
+      gap: 10px;
+    }
+
+    .calc-highlight .calc-row-label {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .calc-total-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .calc-owner-note {
+      margin-top: 16px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .calc-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .preset-btn {
+      min-height: 34px;
+      padding: 4px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--teal);
+      background: var(--mist);
+    }
+
+    /* ==========================================================================
+       8. SAFETY YOU CAN SEE (Dark Teal Contrast Band)
+       ========================================================================== */
+    .dark-band {
+      background-color: var(--ink);
+      color: var(--cream);
+    }
+
+    .dark-band h2,
+    .dark-band h3 {
+      color: var(--white);
+    }
+
+    .dark-band .section-kicker {
+      color: var(--mint);
+    }
+
+    .dark-band .section-lead {
+      color: var(--mist);
+    }
+
+    .safety-grid {
+      display: grid;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .safety-grid {
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 64px;
+      }
+    }
+
+    .safety-diagram {
+      margin-top: 28px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-light);
+    }
+
+    .safety-diagram-caption {
+      margin-top: 12px;
+      font-size: 0.875rem;
+      color: var(--mist);
+    }
+
+    .safety-timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0;
+    }
+
+    .safety-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      padding-bottom: 26px;
+    }
+
+    .safety-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .safety-marker {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .safety-marker::after {
+      content: "";
+      position: absolute;
+      top: 30px;
+      bottom: -4px;
+      width: 2px;
+      background-image: linear-gradient(to bottom, rgba(46, 196, 166, 0.65) 55%, transparent 55%);
+      background-size: 2px 10px;
+      background-repeat: repeat-y;
+    }
+
+    .safety-item:last-child .safety-marker::after {
+      display: none;
+    }
+
+    .safety-check-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(46, 196, 166, 0.16);
+      border: 1.5px solid var(--mint);
+      display: grid;
+      place-items: center;
+      color: var(--mint);
+      flex-shrink: 0;
+    }
+
+    .safety-item h3 {
+      font-size: 1.0625rem;
+      margin-bottom: 4px;
+    }
+
+    .safety-item p {
+      font-size: 0.9375rem;
+      color: rgba(248, 246, 241, 0.84);
+    }
+
+    /* ==========================================================================
+       9. WOMEN-ONLY RIDES (Calm Mist Band)
+       ========================================================================== */
+    .women-band {
+      background-color: var(--mist);
+      border-top: 1px solid rgba(46, 196, 166, 0.25);
+      border-bottom: 1px solid rgba(46, 196, 166, 0.25);
+    }
+
+    .women-grid {
+      display: grid;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .women-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 56px;
+      }
+    }
+
+    .women-points {
+      list-style: none;
+      margin: 24px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .women-points li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 12px;
+      align-items: start;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .women-card {
+      background: var(--white);
+      border: 1px solid rgba(11, 60, 73, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .women-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .women-card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    .women-state {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--mint-deep);
+    }
+
+    .women-preview-row {
+      display: grid;
+      gap: 6px;
+      padding: 12px 14px;
+      background: var(--cream);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+
+    .women-preview-row strong {
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    .women-preview-row span {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       10. UNIVERSITY & COMPANY POOLS (With Interactive Mock Pool Search)
+       ========================================================================== */
+    .pools-grid {
+      display: grid;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 920px) {
+      .pools-grid {
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 56px;
+      }
+    }
+
+    .pool-search-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pool-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pool-name {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .pool-meta {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .pool-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pool-tab {
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pool-tab[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--white);
+    }
+
+    .pool-result {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--mist);
+      display: grid;
+      gap: 10px;
+    }
+
+    .pool-route-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pool-route-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    .pool-route-time {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--teal-accessible);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pool-route-details {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .pool-pass-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       11. PRICING SECTION
+       ========================================================================== */
+    .pricing-band {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pricing-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .launch-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--teal-accessible);
+    }
+
+    .pricing-layout {
+      display: grid;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .pricing-layout {
+        grid-template-columns: 1fr 1.2fr 1.05fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+    }
+
+    .pricing-card-payg {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .pricing-card-commuter {
+      background: var(--ink);
+      color: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pricing-card-commuter h3 {
+      color: var(--white);
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .pricing-card-commuter .pass-price {
+      color: var(--sun);
+    }
+
+    .pricing-card-commuter .pass-rides {
+      color: var(--mist);
+    }
+
+    .pricing-card-commuter .pass-detail {
+      border-top-color: var(--border-light);
+      color: var(--cream);
+    }
+
+    .pricing-card-student {
+      background: var(--mist);
+      border: 1px solid rgba(18, 112, 127, 0.28);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .pass-tier {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .pass-price {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+
+    .pass-price-unit {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .pass-rides {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .pass-detail {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .pricing-footnote {
+      margin-top: 24px;
+      font-size: 0.9375rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       12. FOR CAR AND BIKE OWNERS
+       ========================================================================== */
+    .owners-top {
+      display: grid;
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 880px) {
+      .owners-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: end;
+      }
+    }
+
+    .owners-points {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .owners-points li {
+      padding: 14px 18px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.96875rem;
+      color: var(--ink);
+    }
+
+    .wallet-note {
+      margin-bottom: 28px;
+      padding: 20px 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      max-width: 72ch;
+    }
+
+    .wallet-note h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .wallet-note p {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .vehicles-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    @media (min-width: 720px) {
+      .vehicles-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .vehicle-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .vehicle-card.is-bike {
+      background: var(--mist);
+    }
+
+    .vehicle-illustration {
+      height: 72px;
+      display: flex;
+      align-items: center;
+    }
+
+    .vehicle-card h3 {
+      font-size: 1.375rem;
+    }
+
+    .vehicle-card p {
+      color: var(--text-muted);
+      font-size: 0.96875rem;
+    }
+
+    .vehicle-specs {
+      list-style: none;
+      margin: 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       13. FAQ ACCORDION
+       ========================================================================== */
+    .faq-layout {
+      display: grid;
+      gap: 32px;
+    }
+
+    @media (min-width: 900px) {
+      .faq-layout {
+        grid-template-columns: 0.75fr 1.25fr;
+        gap: 56px;
+        align-items: start;
+      }
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      min-height: 58px;
+      padding: 18px 4px;
+      background: transparent;
+      border: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .faq-trigger:hover {
+      color: var(--teal-accessible);
+    }
+
+    .faq-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .faq-trigger[aria-expanded="true"] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-panel {
+      padding: 0 4px 20px;
+      color: var(--text-muted);
+      font-size: 0.96875rem;
+      max-width: 62ch;
+    }
+
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    /* ==========================================================================
+       14. WAITLIST FORM SECTION
+       ========================================================================== */
+    .waitlist-band {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+
+    .waitlist-card {
+      background: var(--mist);
+      border: 1px solid rgba(11, 60, 73, 0.14);
+      border-radius: var(--radius-xl);
+      padding: 28px 20px;
+      display: grid;
+      gap: 32px;
+    }
+
+    @media (min-width: 840px) {
+      .waitlist-card {
+        grid-template-columns: 0.9fr 1.1fr;
+        padding: 48px;
+        gap: 48px;
+        align-items: start;
+      }
+    }
+
+    .waitlist-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 1rem;
+      transition: border-color 160ms var(--ease-out);
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
+    .form-input[aria-invalid="true"],
+    .form-select[aria-invalid="true"] {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .field-error {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--error);
+      min-height: 1.1em;
+    }
+
+    .waitlist-success {
+      background: var(--white);
+      border: 1.5px solid var(--mint);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .waitlist-success[hidden] {
+      display: none;
+    }
+
+    .waitlist-success h3 {
+      color: var(--ink);
+      font-size: 1.25rem;
+    }
+
+    .waitlist-success p {
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       15. FOOTER & LIGHTWEIGHT LEGAL MODAL
+       ========================================================================== */
+    .site-footer {
+      background: var(--ink);
+      color: var(--mist);
+      padding-block: 44px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-logo-badge {
+      width: 88px;
+      height: 88px;
+      border-radius: 14px;
+      background: var(--white);
+      padding: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .footer-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .footer-brand-text {
+      display: grid;
+      gap: 4px;
+    }
+
+    .footer-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .footer-origin {
+      font-size: 0.875rem;
+      color: var(--mint);
+      font-weight: 500;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      color: var(--mist);
+      text-decoration: none;
+      cursor: pointer;
+      font-size: inherit;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--sun);
+      text-decoration: underline;
+    }
+
+    /* Legal Notice Dialog */
+    dialog.legal-dialog {
+      max-width: 480px;
+      width: calc(100% - 32px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      background: var(--white);
+      color: var(--text);
+      box-shadow: var(--shadow-phone);
+    }
+
+    dialog.legal-dialog::backdrop {
+      background: rgba(11, 60, 73, 0.52);
+    }
+
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       16. SCROLL REVEAL & REDUCED MOTION
+       ========================================================================== */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+    }
+
+    .js-ready .reveal:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .hero-car-mover {
+        animation: none;
+        offset-distance: 52%;
+        opacity: 1;
+      }
+      .reveal,
+      .js-ready .reveal:not(.is-visible) {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .btn,
+      .faq-icon {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ======================================================================
+       1. STICKY NAVBAR
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-logo-wrap" aria-hidden="true">
+          <img
+            class="brand-logo-img"
+            src="/assets/aistudio/Gemini_Generated_Image__1__96705b32.jpeg"
+            alt=""
+          />
+        </span>
+        <span>RIDEKIN</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#fair-fares">Fair fares</a></li>
+          <li><a href="#safety">Safety</a></li>
+          <li><a href="#pools">Pools</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#waitlist" class="btn btn-sun nav-cta-desktop">Join the waitlist</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-menu-list">
+        <li><a href="#how-it-works" class="mobile-nav-link">How it works</a></li>
+        <li><a href="#fair-fares" class="mobile-nav-link">Fair fares</a></li>
+        <li><a href="#safety" class="mobile-nav-link">Safety</a></li>
+        <li><a href="#pools" class="mobile-nav-link">Pools</a></li>
+        <li><a href="#pricing" class="mobile-nav-link">Pricing</a></li>
+        <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
+      </ul>
+      <a href="#waitlist" class="btn btn-sun mobile-nav-link">Join the waitlist</a>
+    </nav>
+  </div>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         2. HERO SECTION
+         ==================================================================== -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">Karachi daily commute</span>
+          <h1 class="hero-title">Share the ride. Share the fuel.</h1>
+          <p class="hero-subtext">
+            Travelling across Karachi every morning? Match with verified neighbours, university students, and office commuters already heading your way. Split the real fuel cost, not commercial cab fares.
+          </p>
+          <div class="hero-ctas">
+            <a href="#waitlist" class="btn btn-sun">Join the waitlist</a>
+            <a href="#how-it-works" class="btn btn-outline">See how it works</a>
+          </div>
+          <p class="hero-launch-note">Launching soon in Karachi. Car and bike.</p>
+          <p class="hero-research-note">Shaped by 969 survey responses from university students and others.</p>
+        </div>
+
+        <div class="hero-stage">
+          <!-- Custom Inline SVG Route Backdrop + Animated Car -->
+          <svg
+            class="hero-route-svg"
+            viewBox="0 0 520 420"
+            fill="none"
+            role="img"
+            aria-label="Illustration of a curved Karachi commute route with pickup and drop-off pins and a moving car"
+          >
+            <!-- Soft backdrop shape -->
+            <path
+              d="M64 118C122 36 286 22 396 86C484 136 492 276 410 342C320 414 130 398 62 316C12 256 20 180 64 118Z"
+              fill="#E4F2EF"
+            />
+            <!-- Planned dotted route line -->
+            <path
+              d="M 18 310 C 110 280, 150 110, 270 110 C 370 110, 395 255, 500 220"
+              stroke="#12707F"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-dasharray="7 8"
+            />
+            <!-- Origin Pin Marker -->
+            <g transform="translate(26, 282)">
+              <path d="M12 0C5.4 0 0 5.4 0 12C0 20.4 12 32 12 32C12 32 24 20.4 24 12C24 5.4 18.6 0 12 0Z" fill="#0B3C49" />
+              <circle cx="12" cy="12" r="4.5" fill="#FFB627" />
+            </g>
+            <!-- Destination Pin Marker -->
+            <g transform="translate(476, 186)">
+              <path d="M12 0C5.4 0 0 5.4 0 12C0 20.4 12 32 12 32C12 32 24 20.4 24 12C24 5.4 18.6 0 12 0Z" fill="#0B3C49" />
+              <circle cx="12" cy="12" r="4.5" fill="#2EC4A6" />
+            </g>
+            <!-- Flat Car Moving Along Path -->
+            <g class="hero-car-mover">
+              <g transform="translate(-22, -14)">
+                <rect x="2" y="10" width="40" height="12" rx="4" fill="#0B3C49" />
+                <path d="M10 10L15 3H29L35 10H10Z" fill="#12707F" />
+                <rect x="15.5" y="5" width="7" height="4" rx="1" fill="#E4F2EF" />
+                <rect x="24" y="5" width="7" height="4" rx="1" fill="#E4F2EF" />
+                <circle cx="11" cy="22" r="4" fill="#FFB627" stroke="#0B3C49" stroke-width="2" />
+                <circle cx="33" cy="22" r="4" fill="#FFB627" stroke="#0B3C49" stroke-width="2" />
+              </g>
+            </g>
+          </svg>
+
+          <!-- HTML/CSS Phone Mockup -->
+          <div class="phone-frame" aria-label="App ride preview card">
+            <div class="phone-screen">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-top">
+                <span class="phone-app-label">RIDEKIN</span>
+                <span class="phone-time tabular">08:15 AM</span>
+              </div>
+
+              <div class="ride-card-mini">
+                <div class="ride-stops">
+                  <div class="ride-stop">
+                    <span class="ride-stop-label">Pickup</span>
+                    <span class="ride-stop-place">Gulshan Block 7</span>
+                  </div>
+                  <div class="ride-stop is-drop">
+                    <span class="ride-stop-label">Drop-off</span>
+                    <span class="ride-stop-place">I.I. Chundrigar Rd</span>
+                  </div>
+                </div>
+                <div class="ride-fare-row">
+                  <span class="ride-fare-people">4 people, Rs 220 each</span>
+                  <span class="ride-fare-price tabular">Rs 220</span>
+                </div>
+              </div>
+
+              <div class="phone-driver-row">
+                <span class="phone-driver-name">Verified driver</span>
+                <span>CNIC &amp; licence checked</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="route-connector" aria-hidden="true">
+      <svg width="24" height="36" viewBox="0 0 24 36" fill="none">
+        <line x1="12" y1="0" x2="12" y2="36" stroke="#12707F" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 5" />
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         3. HOW IT WORKS
+         ==================================================================== -->
+    <section class="section how-band" id="how-it-works">
+      <div class="container how-layout">
+        <div class="reveal">
+          <span class="section-kicker">How it works</span>
+          <h2 class="section-title">Three simple steps from your street to work or campus.</h2>
+          <p class="section-lead">
+            No haggling on the roadside and no surge pricing. Every ride follows a planned route with clear pickup rules.
+          </p>
+
+          <!-- Custom Inline Route Illustration -->
+          <svg class="how-intro-svg" viewBox="0 0 340 120" fill="none" role="img" aria-label="Dotted commute route connecting pickup and drop-off points">
+            <rect x="1" y="1" width="338" height="118" rx="16" fill="#F8F6F1" stroke="#0B3C49" stroke-opacity="0.12" />
+            <path d="M34 80 C 96 80, 118 38, 174 38 C 230 38, 250 80, 306 80" stroke="#12707F" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round" />
+            <circle cx="34" cy="80" r="7" fill="#FFB627" stroke="#0B3C49" stroke-width="2.5" />
+            <circle cx="174" cy="38" r="7" fill="#2EC4A6" stroke="#0B3C49" stroke-width="2.5" />
+            <circle cx="306" cy="80" r="7" fill="#0B3C49" />
+            <text x="26" y="103" fill="#0B3C49" font-family="Sora, sans-serif" font-size="11" font-weight="600">Find</text>
+            <text x="155" y="22" fill="#0B3C49" font-family="Sora, sans-serif" font-size="11" font-weight="600">100 m alert</text>
+            <text x="278" y="103" fill="#0B3C49" font-family="Sora, sans-serif" font-size="11" font-weight="600">Split fuel</text>
+          </svg>
+        </div>
+
+        <div class="steps-track">
+          <article class="step-item reveal">
+            <span class="step-pin" aria-hidden="true">1</span>
+            <h3>Post or find a ride along your route</h3>
+            <p>Enter where you start and where you are headed. See cars and bikes already driving that corridor at your time.</p>
+          </article>
+
+          <article class="step-item reveal">
+            <span class="step-pin" aria-hidden="true">2</span>
+            <h3>Meet at the pickup point</h3>
+            <p>You get an alert when the car is 100 m away, and a 120-second boarding timer starts so no one keeps the car waiting in traffic.</p>
+          </article>
+
+          <article class="step-item reveal">
+            <span class="step-pin" aria-hidden="true">3</span>
+            <h3>Ride and split the fuel</h3>
+            <p>The passenger pays the fare, including a 10% platform fee, directly to the ride sharer after the ride.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. FAIR FUEL SPLIT (Interactive Calculator)
+         ==================================================================== -->
+    <section class="section" id="fair-fares">
+      <div class="container calc-grid">
+        <div class="reveal">
+          <span class="section-kicker">Fair fares</span>
+          <h2 class="section-title">The more people in the car, the less everyone pays.</h2>
+          <p class="section-lead">
+            Riders split the real fuel cost of the trip equally. Adjust the trip fuel cost and seat count to see exact numbers before you book.
+          </p>
+          <p class="calc-owner-note">
+            Everyone, including the ride sharer, pays their own fuel share and a 10% fee on it, unless they hold a valid pass. The ride sharer makes no profit.
+          </p>
+        </div>
+
+        <div class="calc-box reveal" aria-labelledby="calc-heading">
+          <h3 id="calc-heading" style="font-size: 1.125rem; margin-bottom: 18px;">Fuel split calculator</h3>
+
+          <div class="calc-controls">
+            <div>
+              <label for="fuel-cost-input" class="field-label">Trip fuel cost</label>
+              <div class="input-currency-wrap">
+                <span class="input-prefix" aria-hidden="true">Rs</span>
+                <input
+                  id="fuel-cost-input"
+                  class="calc-input"
+                  type="number"
+                  min="100"
+                  max="10000"
+                  step="10"
+                  value="800"
+                  inputmode="numeric"
+                />
+              </div>
+              <div class="calc-presets" aria-label="Sample fuel costs">
+                <button type="button" class="preset-btn" data-fuel="400">Rs 400</button>
+                <button type="button" class="preset-btn" data-fuel="800">Rs 800</button>
+                <button type="button" class="preset-btn" data-fuel="1200">Rs 1200</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="field-label" id="people-label">People in the car (including the ride sharer)</span>
+              <div class="segmented" role="group" aria-labelledby="people-label">
+                <button type="button" class="seg-btn" data-people="2" aria-pressed="false">2 people</button>
+                <button type="button" class="seg-btn" data-people="3" aria-pressed="false">3 people</button>
+                <button type="button" class="seg-btn" data-people="4" aria-pressed="true">4 people</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-results" aria-live="polite">
+            <div class="calc-row">
+              <span class="calc-row-label">Each person's fuel share</span>
+              <span class="calc-row-val" id="out-share">Rs 200</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-row-label">10% platform fee on each share</span>
+              <span class="calc-row-val" id="out-fee">Rs 20</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-row-label">Each passenger pays the ride sharer</span>
+              <span class="calc-row-val" id="out-passenger">Rs 220</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-row-label">Total collected from passengers</span>
+              <span class="calc-row-val" id="out-collected">Rs 660</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-row-label">Total fee taken from ride sharer's wallet</span>
+              <span class="calc-row-val" id="out-wallet">Rs 80</span>
+            </div>
+
+            <div class="calc-highlight">
+              <div class="calc-row">
+                <span class="calc-row-label">What the ride sharer keeps</span>
+                <span class="calc-row-val calc-total-val" id="out-keeps">Rs 580</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="calc-owner-note">
+            Everyone, including the ride sharer, pays their own fuel share and a 10% fee on it, unless they hold a valid pass. The ride sharer makes no profit.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. SAFETY YOU CAN SEE (Dark Teal Contrast Section)
+         ==================================================================== -->
+    <section class="section dark-band" id="safety">
+      <div class="container safety-grid">
+        <div class="reveal">
+          <span class="section-kicker">Safety you can see</span>
+          <h2 class="section-title">Built around clear checks before and during every trip.</h2>
+          <p class="section-lead">
+            Every person in the car is verified, and every active ride stays anchored to its planned route.
+          </p>
+
+          <!-- Custom Inline SVG Route Deviation Diagram -->
+          <div class="safety-diagram">
+            <svg viewBox="0 0 360 116" fill="none" role="img" aria-label="Planned route corridor showing 300 metre deviation alert threshold">
+              <!-- Safe 300m corridor -->
+              <path d="M24 72 C 110 72, 145 42, 235 42 L 336 42" stroke="#2EC4A6" stroke-opacity="0.24" stroke-width="28" stroke-linecap="round" />
+              <!-- Planned route -->
+              <path d="M24 72 C 110 72, 145 42, 235 42 L 336 42" stroke="#2EC4A6" stroke-width="2.5" stroke-dasharray="6 5" />
+              <!-- Deviation branch -->
+              <path d="M188 46 L 214 96" stroke="#FFB627" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="24" cy="72" r="5" fill="#F8F6F1" />
+              <circle cx="336" cy="42" r="5" fill="#2EC4A6" />
+              <circle cx="214" cy="96" r="5.5" fill="#FFB627" />
+              <text x="226" y="100" fill="#FFB627" font-family="Sora, sans-serif" font-size="11" font-weight="600">&gt; 300 m off route alert</text>
+            </svg>
+            <p class="safety-diagram-caption">
+              If a vehicle leaves the planned path by more than 300 m, an alert triggers automatically.
+            </p>
+          </div>
+        </div>
+
+        <ol class="safety-timeline">
+          <li class="safety-item reveal">
+            <div class="safety-marker" aria-hidden="true">
+              <span class="safety-check-dot">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              </span>
+            </div>
+            <div>
+              <h3>CNIC and selfie verification for everyone</h3>
+              <p>Both passengers and drivers verify their national ID and a live selfie before they can join any ride.</p>
+            </div>
+          </li>
+
+          <li class="safety-item reveal">
+            <div class="safety-marker" aria-hidden="true">
+              <span class="safety-check-dot">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              </span>
+            </div>
+            <div>
+              <h3>Verified vehicle and licence for drivers</h3>
+              <p>Drivers submit their valid driving licence and vehicle registration papers for manual approval.</p>
+            </div>
+          </li>
+
+          <li class="safety-item reveal">
+            <div class="safety-marker" aria-hidden="true">
+              <span class="safety-check-dot">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              </span>
+            </div>
+            <div>
+              <h3>Live location sharing</h3>
+              <p>Share a live trip link with family or friends as soon as your ride starts, ending automatically at drop-off.</p>
+            </div>
+          </li>
+
+          <li class="safety-item reveal">
+            <div class="safety-marker" aria-hidden="true">
+              <span class="safety-check-dot">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              </span>
+            </div>
+            <div>
+              <h3>Route-deviation alert at 300 m</h3>
+              <p>Our system watches the trip corridor and sends an immediate check-in alert if the car moves more than 300 m off the planned route.</p>
+            </div>
+          </li>
+
+          <li class="safety-item reveal">
+            <div class="safety-marker" aria-hidden="true">
+              <span class="safety-check-dot">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              </span>
+            </div>
+            <div>
+              <h3>In-app SOS button</h3>
+              <p>One tap during any active trip connects you to emergency support and shares your live GPS coordinates with your trusted contacts.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. WOMEN-ONLY RIDES (Soft Mint Section)
+         ==================================================================== -->
+    <section class="section women-band" id="women-only">
+      <div class="container women-grid">
+        <div class="reveal">
+          <span class="section-kicker">Women-only rides</span>
+          <h2 class="section-title">A calm, dedicated space for women commuters.</h2>
+          <p class="section-lead">
+            Choose to ride only with verified women drivers and women co-passengers. Built for students, doctors, teachers, and office teams across Karachi.
+          </p>
+
+          <ul class="women-points">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6E5D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span><strong>Verified women riders and women drivers:</strong> every seat in a women-only car is reserved for verified women commuters.</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6E5D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span><strong>Stricter verification:</strong> additional identity checks before women-only access is enabled on any profile.</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6E5D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span><strong>Priority support:</strong> faster human response on live trip alerts, route changes, or pickup questions.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="women-card reveal" aria-label="Women-only ride preference preview">
+          <div class="women-card-header">
+            <span class="women-card-title">Ride preference</span>
+            <span class="women-state">Women-only enabled</span>
+          </div>
+
+          <div class="women-preview-row">
+            <strong>PECHS Block 2 to Dow Ojha Campus</strong>
+            <span>Women driver · 2 women co-passengers · 08:00 AM</span>
+          </div>
+
+          <div class="women-preview-row">
+            <strong>Clifton Block 5 to Shahrah-e-Faisal</strong>
+            <span>Women driver · 3 seats open · Priority support active</span>
+          </div>
+
+          <svg viewBox="0 0 320 46" fill="none" aria-hidden="true" style="margin-top: 8px;">
+            <path d="M12 24 C 95 8, 225 40, 308 22" stroke="#0F6E5D" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+            <circle cx="12" cy="24" r="5" fill="#2EC4A6" stroke="#0B3C49" stroke-width="2" />
+            <circle cx="308" cy="22" r="5" fill="#FFB627" stroke="#0B3C49" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. UNIVERSITY & COMPANY POOLS
+         ==================================================================== -->
+    <section class="section" id="pools">
+      <div class="container pools-grid">
+        <div class="reveal">
+          <span class="section-kicker">Campus &amp; office pools</span>
+          <h2 class="section-title">Ride with people from your own university or workplace.</h2>
+          <p class="section-lead">
+            Verified institutions and companies can run private commute pools, such as an <strong>SMIU Pool</strong>. University and college students buy a Rs 200 monthly student pass to access their institution's pool. Inside the pool they can find a ride or find passengers, with no 10% platform fee. They still share the fuel cost. Only verified members can join.
+          </p>
+        </div>
+
+        <div class="pool-search-card reveal" aria-labelledby="pool-card-heading">
+          <div class="pool-header">
+            <h3 id="pool-card-heading" class="pool-name">SMIU Pool</h3>
+            <span class="pool-meta">Verified members only</span>
+          </div>
+
+          <div class="pool-filter-row" role="group" aria-label="Sample pool routes">
+            <button type="button" class="pool-tab" data-pool="gulshan" aria-pressed="true">From Gulshan</button>
+            <button type="button" class="pool-tab" data-pool="nazimabad" aria-pressed="false">From North Nazimabad</button>
+            <button type="button" class="pool-tab" data-pool="clifton" aria-pressed="false">From Clifton</button>
+          </div>
+
+          <div class="pool-result" id="pool-result" aria-live="polite">
+            <div class="pool-route-line">
+              <span class="pool-route-title" id="pool-route-title">Gulshan-e-Iqbal Block 13D to SMIU</span>
+              <span class="pool-route-time" id="pool-route-time">08:05 AM</span>
+            </div>
+            <p class="pool-route-details" id="pool-route-details">
+              Car owner: SMIU CS final-year · 3 seats open · Rs 175 fuel share
+            </p>
+          </div>
+
+          <div class="pool-pass-foot">
+            <span>Student pass: Rs 200/month, no 10% fee on pool rides.</span>
+            <a href="#pricing" style="font-weight: 600; color: var(--teal-accessible);">See pricing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. PRICING
+         ==================================================================== -->
+    <section class="section pricing-band" id="pricing">
+      <div class="container">
+        <div class="pricing-header reveal">
+          <div>
+            <span class="section-kicker">Pricing</span>
+            <h2 class="section-title" style="margin-bottom: 8px;">Three simple ways to pay the platform fee.</h2>
+            <p class="section-lead">Choose pay per ride, a monthly commuter pass, or a student pool pass.</p>
+          </div>
+          <span class="launch-label">Launch pricing, subject to change</span>
+        </div>
+
+        <div class="pricing-layout">
+          <article class="pricing-card-payg reveal">
+            <div>
+              <h3 class="pass-tier">Pay per ride</h3>
+              <p class="pass-price">10% <span class="pass-price-unit">platform fee</span></p>
+              <p class="pass-rides">Shown upfront before you confirm your seat or post a trip.</p>
+            </div>
+            <p class="pass-detail">Best if you only commute a few days a week. No monthly commitment.</p>
+          </article>
+
+          <article class="pricing-card-commuter reveal">
+            <div>
+              <h3>Commuter pass</h3>
+              <p class="pass-price">Rs 499 <span class="pass-price-unit">/ month</span></p>
+              <p class="pass-rides">44 rides with no 10% fee. Unused rides expire at the end of the month.</p>
+            </div>
+            <p class="pass-detail">Built for daily office and cross-city commuters riding 22 working days a month.</p>
+          </article>
+
+          <article class="pricing-card-student reveal">
+            <div>
+              <h3 class="pass-tier">Student pass</h3>
+              <p class="pass-price">Rs 200 <span class="pass-price-unit">/ month</span></p>
+              <p class="pass-rides">Access to your university or college pool, with no 10% fee on pool rides, whether you offer a seat or take one.</p>
+            </div>
+            <p class="pass-detail">Only verified institution members can join your campus pool.</p>
+          </article>
+        </div>
+
+        <p class="pricing-footnote reveal">
+          A pass removes the platform fee only. The fuel share is still paid. Launch pricing, subject to change.
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. FOR CAR AND BIKE OWNERS
+         ==================================================================== -->
+    <section class="section" id="owners">
+      <div class="container">
+        <div class="owners-top">
+          <div class="reveal">
+            <span class="section-kicker">For car and bike owners</span>
+            <h2 class="section-title">Turn empty seats into saved fuel money.</h2>
+            <p class="section-lead">
+              You are already driving that road every weekday. Share empty seats along your own schedule without acting like a cab driver.
+            </p>
+          </div>
+
+          <ul class="owners-points reveal">
+            <li>Get paid directly by your passengers</li>
+            <li>Verified riders only</li>
+            <li>A small 10% fee on your own share (none on pool rides with a student pass)</li>
+          </ul>
+        </div>
+
+        <div class="wallet-note reveal">
+          <h3>How the ride sharer's wallet works</h3>
+          <p>
+            Only ride sharers have a wallet. After the ride, press "Complete Ride" and the total platform fee is deducted from it. If you do not press it, it is deducted automatically 30 minutes after the estimated ride time.
+          </p>
+        </div>
+
+        <div class="vehicles-grid">
+          <article class="vehicle-card reveal">
+            <div class="vehicle-illustration" aria-hidden="true">
+              <!-- Simple Flat Car SVG -->
+              <svg width="144" height="64" viewBox="0 0 144 64" fill="none">
+                <path d="M12 52H132" stroke="#12707F" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+                <rect x="22" y="28" width="96" height="20" rx="6" fill="#0B3C49" />
+                <path d="M40 28L52 12H92L106 28H40Z" fill="#12707F" />
+                <rect x="54" y="16" width="16" height="10" rx="2" fill="#E4F2EF" />
+                <rect x="74" y="16" width="18" height="10" rx="2" fill="#E4F2EF" />
+                <circle cx="44" cy="48" r="8" fill="#FFB627" stroke="#0B3C49" stroke-width="3" />
+                <circle cx="98" cy="48" r="8" fill="#FFB627" stroke="#0B3C49" stroke-width="3" />
+              </svg>
+            </div>
+            <h3>For car owners</h3>
+            <p>Share 1 to 3 open seats on your regular morning or evening route and collect each passenger's fare directly after the ride.</p>
+            <ul class="vehicle-specs">
+              <li>Collect fares directly from passengers</li>
+              <li>Total platform fee settles from your wallet after the trip</li>
+            </ul>
+          </article>
+
+          <article class="vehicle-card is-bike reveal">
+            <div class="vehicle-illustration" aria-hidden="true">
+              <!-- Simple Flat Bike SVG -->
+              <svg width="144" height="64" viewBox="0 0 144 64" fill="none">
+                <path d="M12 52H132" stroke="#12707F" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+                <circle cx="42" cy="42" r="10" fill="none" stroke="#0B3C49" stroke-width="4" />
+                <circle cx="102" cy="42" r="10" fill="none" stroke="#0B3C49" stroke-width="4" />
+                <path d="M42 42L64 26H86L102 42" stroke="#12707F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M62 24H82" stroke="#0B3C49" stroke-width="5" stroke-linecap="round" />
+                <path d="M84 18L94 18L102 42" stroke="#0B3C49" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="72" cy="14" r="6" fill="#FFB627" stroke="#0B3C49" stroke-width="2" />
+              </svg>
+            </div>
+            <h3>For bike owners</h3>
+            <p>Quick, low-cost pillion sharing for solo commuters weaving through busy Karachi roads.</p>
+            <ul class="vehicle-specs">
+              <li>One passenger per trip</li>
+              <li>Mandatory helmet check before starting the ride</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10. FAQ (Keyboard-Accessible Accordion)
+         ==================================================================== -->
+    <section class="section" id="faq">
+      <div class="container faq-layout">
+        <div class="reveal">
+          <span class="section-kicker">FAQ</span>
+          <h2 class="section-title">Straight answers before you join.</h2>
+          <p class="section-lead">
+            Have a question for your university or workplace? Ask in the waitlist form below.
+          </p>
+        </div>
+
+        <div class="faq-list reveal" id="faq-accordion">
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-1" id="faq-btn-1">
+                <span>Is this a taxi service?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </h3>
+            <div id="faq-panel-1" class="faq-panel" role="region" aria-labelledby="faq-btn-1">
+              <p>No, it is fuel cost-sharing between people already travelling the same route. Drivers do not set commercial fares or earn profit; they only split the fuel cost of a trip they were already taking.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+                <span>How are riders verified?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </h3>
+            <div id="faq-panel-2" class="faq-panel" role="region" aria-labelledby="faq-btn-2" hidden>
+              <p>Everyone completes CNIC and live selfie verification before booking or offering a ride. Drivers also verify their driving licence and vehicle documents.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+                <span>How do I pay?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </h3>
+            <div id="faq-panel-3" class="faq-panel" role="region" aria-labelledby="faq-btn-3" hidden>
+              <p>Passengers pay the ride sharer directly after the ride. Passengers do not need a wallet.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+                <span>How does the ride sharer's wallet work?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </h3>
+            <div id="faq-panel-4" class="faq-panel" role="region" aria-labelledby="faq-btn-4" hidden>
+              <p>Only ride sharers have a wallet. After the ride, press "Complete Ride" and the total platform fee is deducted from it. If you do not press it, the fee is deducted automatically 30 minutes after the estimated ride time.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-5" id="faq-btn-5">
+                <span>What if I'm late at the pickup point?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </h3>
+            <div id="faq-panel-5" class="faq-panel" role="region" aria-labelledby="faq-btn-5" hidden>
+              <p>You receive an alert when the car is 100 m away, followed by a 120-second boarding timer on arrival. This keeps everyone on schedule for work and classes.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-6" id="faq-btn-6">
+                <span>Can I choose women-only rides?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </h3>
+            <div id="faq-panel-6" class="faq-panel" role="region" aria-labelledby="faq-btn-6" hidden>
+              <p>Yes. Verified women riders can filter exclusively for rides with women drivers and women co-passengers, backed by stricter verification and priority support.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-7" id="faq-btn-7">
+                <span>How does the commuter pass work?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </h3>
+            <div id="faq-panel-7" class="faq-panel" role="region" aria-labelledby="faq-btn-7" hidden>
+              <p>The commuter pass is Rs 499 a month for 44 rides with no 10% platform fee. Unused rides expire at the end of the month, and you still pay your fuel share to the ride sharer.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-8" id="faq-btn-8">
+                <span>How does the student pass work?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </h3>
+            <div id="faq-panel-8" class="faq-panel" role="region" aria-labelledby="faq-btn-8" hidden>
+              <p>Verified university and college students pay Rs 200 a month to access their institution's pool, with no 10% platform fee on pool rides whether you offer a seat or take one. You still share the fuel cost.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-9" id="faq-btn-9">
+                <span>Is my location shared with strangers?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </h3>
+            <div id="faq-panel-9" class="faq-panel" role="region" aria-labelledby="faq-btn-9" hidden>
+              <p>No. Before a ride is confirmed, others only see your general pickup area and route corridor. Live location is shared only during the active trip with your co-riders and any trusted contact you pick.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         11. WAITLIST FORM
+         ==================================================================== -->
+    <section class="section waitlist-band" id="waitlist">
+      <div class="container">
+        <div class="waitlist-card reveal">
+          <div>
+            <span class="section-kicker">Early access</span>
+            <h2 class="section-title">Join the Karachi waitlist.</h2>
+            <p class="section-lead">
+              We are opening corridor by corridor across Karachi, starting with university and office routes. Leave your details to get early access or set up a campus or company pool.
+            </p>
+          </div>
+
+          <div>
+            <form class="waitlist-form" id="waitlist-form" novalidate>
+              <div class="form-group">
+                <label for="wl-name" class="field-label">Full name</label>
+                <input
+                  id="wl-name"
+                  name="name"
+                  type="text"
+                  class="form-input"
+                  placeholder="Ayesha Khan"
+                  autocomplete="name"
+                  required
+                />
+                <span class="field-error" id="err-name" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="wl-contact" class="field-label">Phone number or email</label>
+                <input
+                  id="wl-contact"
+                  name="contact"
+                  type="text"
+                  class="form-input"
+                  placeholder="0300 1234567 or ayesha@example.com"
+                  required
+                />
+                <span class="field-error" id="err-contact" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="wl-role" class="field-label">I am a</label>
+                <select id="wl-role" name="role" class="form-select" required>
+                  <option value="">Select one</option>
+                  <option value="Passenger">Passenger</option>
+                  <option value="Car owner">Car owner</option>
+                  <option value="Bike owner">Bike owner</option>
+                  <option value="University or company">University or company</option>
+                </select>
+                <span class="field-error" id="err-role" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="wl-area" class="field-label">Area in Karachi</label>
+                <input
+                  id="wl-area"
+                  name="area"
+                  type="text"
+                  class="form-input"
+                  list="karachi-areas"
+                  placeholder="e.g. Gulshan-e-Iqbal, Clifton, DHA, North Nazimabad"
+                  required
+                />
+                <datalist id="karachi-areas">
+                  <option value="Gulshan-e-Iqbal"></option>
+                  <option value="Gulistan-e-Jauhar"></option>
+                  <option value="Clifton"></option>
+                  <option value="DHA"></option>
+                  <option value="PECHS"></option>
+                  <option value="North Nazimabad"></option>
+                  <option value="Saddar"></option>
+                  <option value="Malir"></option>
+                  <option value="Korangi"></option>
+                </datalist>
+                <span class="field-error" id="err-area" aria-live="polite"></span>
+              </div>
+
+              <span class="field-error" id="err-submit" aria-live="polite"></span>
+              <button type="submit" id="wl-submit" class="btn btn-sun" style="width: 100%; margin-top: 6px;">
+                Join the waitlist
+              </button>
+            </form>
+
+            <div class="waitlist-success" id="waitlist-success" role="status" aria-live="polite" hidden>
+              <h3>You are on the list</h3>
+              <p id="waitlist-success-copy">
+                Thanks for signing up. We will reach out as we open your Karachi corridor.
+              </p>
+              <button type="button" class="btn btn-outline" id="waitlist-reset" style="justify-self: start; margin-top: 6px;">
+                Submit another response
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       12. FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-badge">
+          <img
+            src="/assets/aistudio/Gemini_Generated_Image__1__96705b32.jpeg"
+            alt="RideKin — Shared Journeys logo"
+          />
+        </div>
+        <div class="footer-brand-text">
+          <span class="footer-wordmark">RIDEKIN</span>
+          <span class="footer-origin">Made in Karachi</span>
+        </div>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#fair-fares">Fair fares</a></li>
+        <li><a href="#safety">Safety</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><button type="button" data-legal="privacy">Privacy</button></li>
+        <li><button type="button" data-legal="terms">Terms</button></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Lightweight Accessible Modal for Placeholder Privacy & Terms -->
+  <dialog class="legal-dialog" id="legal-dialog" aria-labelledby="legal-title">
+    <div class="dialog-head">
+      <h2 id="legal-title" style="font-size: 1.25rem;">Privacy notice</h2>
+      <button type="button" class="btn btn-outline" id="legal-close" style="min-height: 36px; padding: 6px 12px;">Close</button>
+    </div>
+    <p id="legal-body" style="color: var(--text-muted); font-size: 0.9375rem;"></p>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      document.documentElement.classList.add('js-ready');
+
+      /* --------------------------------------------------------------------
+         1. MOBILE MENU (Accessible Toggle + Escape + Link Auto-Close)
+         -------------------------------------------------------------------- */
+      var menuToggle = document.getElementById('menu-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setMenuOpen(isOpen) {
+        if (!menuToggle || !mobileMenu) return;
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        mobileMenu.hidden = !isOpen;
+      }
+
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function () {
+          var expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+          setMenuOpen(!expanded);
+        });
+
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMenuOpen(false);
+          });
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+            setMenuOpen(false);
+            menuToggle.focus();
+          }
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         2. FAIR FUEL SPLIT CALCULATOR (2, 3, or 4 people)
+         -------------------------------------------------------------------- */
+      var fuelInput = document.getElementById('fuel-cost-input');
+      var peopleButtons = document.querySelectorAll('.seg-btn[data-people]');
+      var presetButtons = document.querySelectorAll('.preset-btn[data-fuel]');
+      var outShare = document.getElementById('out-share');
+      var outFee = document.getElementById('out-fee');
+      var outPassenger = document.getElementById('out-passenger');
+      var outCollected = document.getElementById('out-collected');
+      var outWallet = document.getElementById('out-wallet');
+      var outKeeps = document.getElementById('out-keeps');
+
+      var selectedPeople = 4;
+
+      function formatRs(value) {
+        var roundedCents = Math.round(value * 100) / 100;
+        var isWhole = Math.abs(roundedCents - Math.round(roundedCents)) < 1e-9;
+        return 'Rs ' + roundedCents.toLocaleString('en-PK', {
+          minimumFractionDigits: isWhole ? 0 : 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function updateCalculator() {
+        var rawFuel = parseFloat(fuelInput ? fuelInput.value : '800');
+        var fuelCost = Number.isFinite(rawFuel) && rawFuel > 0 ? rawFuel : 0;
+
+        var passengers = selectedPeople - 1;
+        var share = fuelCost / selectedPeople;
+        var feePerShare = share * 0.10;
+        var passengerPays = share + feePerShare;
+        var collected = passengerPays * passengers;
+        var walletDeduction = feePerShare * selectedPeople;
+        var sharerKeeps = collected - walletDeduction;
+
+        if (outShare) outShare.textContent = formatRs(share);
+        if (outFee) outFee.textContent = formatRs(feePerShare);
+        if (outPassenger) outPassenger.textContent = formatRs(passengerPays);
+        if (outCollected) outCollected.textContent = formatRs(collected);
+        if (outWallet) outWallet.textContent = formatRs(walletDeduction);
+        if (outKeeps) outKeeps.textContent = formatRs(sharerKeeps);
+      }
+
+      if (fuelInput) {
+        fuelInput.addEventListener('input', updateCalculator);
+      }
+
+      peopleButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedPeople = parseInt(btn.getAttribute('data-people') || '4', 10);
+          peopleButtons.forEach(function (other) {
+            other.setAttribute('aria-pressed', String(other === btn));
+          });
+          updateCalculator();
+        });
+      });
+
+      presetButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!fuelInput) return;
+          fuelInput.value = btn.getAttribute('data-fuel') || '800';
+          updateCalculator();
+        });
+      });
+
+      updateCalculator();
+
+      /* --------------------------------------------------------------------
+         3. UNIVERSITY POOL SEARCH MOCK (SMIU Pool)
+         -------------------------------------------------------------------- */
+      var poolRoutes = {
+        gulshan: {
+          title: 'Gulshan-e-Iqbal Block 13D to SMIU',
+          time: '08:05 AM',
+          details: 'Car owner: SMIU CS final-year · 3 seats open · Rs 175 fuel share'
+        },
+        nazimabad: {
+          title: 'North Nazimabad Block H to SMIU',
+          time: '07:50 AM',
+          details: 'Car owner: SMIU BBA student · 2 seats open · Rs 190 fuel share'
+        },
+        clifton: {
+          title: 'Clifton Block 2 to SMIU',
+          time: '08:20 AM',
+          details: 'Car owner: SMIU faculty member · 2 seats open · Rs 145 fuel share'
+        }
+      };
+
+      var poolTabs = document.querySelectorAll('.pool-tab[data-pool]');
+      var poolTitle = document.getElementById('pool-route-title');
+      var poolTime = document.getElementById('pool-route-time');
+      var poolDetails = document.getElementById('pool-route-details');
+
+      poolTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-pool');
+          var data = poolRoutes[key];
+          if (!data) return;
+
+          poolTabs.forEach(function (other) {
+            other.setAttribute('aria-pressed', String(other === tab));
+          });
+
+          if (poolTitle) poolTitle.textContent = data.title;
+          if (poolTime) poolTime.textContent = data.time;
+          if (poolDetails) poolDetails.textContent = data.details;
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         4. FAQ ACCORDION (Keyboard-Accessible)
+         -------------------------------------------------------------------- */
+      var faqTriggers = Array.prototype.slice.call(document.querySelectorAll('.faq-trigger'));
+
+      faqTriggers.forEach(function (trigger, index) {
+        trigger.addEventListener('click', function () {
+          var isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+          var panelId = trigger.getAttribute('aria-controls');
+          var panel = panelId ? document.getElementById(panelId) : null;
+
+          trigger.setAttribute('aria-expanded', String(!isExpanded));
+          if (panel) {
+            panel.hidden = isExpanded;
+          }
+        });
+
+        trigger.addEventListener('keydown', function (event) {
+          var nextIndex = null;
+          if (event.key === 'ArrowDown') {
+            nextIndex = (index + 1) % faqTriggers.length;
+          } else if (event.key === 'ArrowUp') {
+            nextIndex = (index - 1 + faqTriggers.length) % faqTriggers.length;
+          } else if (event.key === 'Home') {
+            nextIndex = 0;
+          } else if (event.key === 'End') {
+            nextIndex = faqTriggers.length - 1;
+          }
+
+          if (nextIndex !== null) {
+            event.preventDefault();
+            faqTriggers[nextIndex].focus();
+          }
+        });
+      });
+
+      var WAITLIST_SHEET_URL = 'https://script.google.com/macros/s/AKfycbysq_CYFfaCgob1Zq_D70ApZQ7lqC_2TnTDgTUmeqNWdpHcqZUErSBVFbUPW3WxlrXp/exec';
+
+      var form = document.getElementById('waitlist-form');
+      var submitBtn = document.getElementById('wl-submit');
+      var submitError = document.getElementById('err-submit');
+      var successBox = document.getElementById('waitlist-success');
+      var successCopy = document.getElementById('waitlist-success-copy');
+      var resetBtn = document.getElementById('waitlist-reset');
+
+      var fields = {
+        name: {
+          input: document.getElementById('wl-name'),
+          error: document.getElementById('err-name')
+        },
+        contact: {
+          input: document.getElementById('wl-contact'),
+          error: document.getElementById('err-contact')
+        },
+        role: {
+          input: document.getElementById('wl-role'),
+          error: document.getElementById('err-role')
+        },
+        area: {
+          input: document.getElementById('wl-area'),
+          error: document.getElementById('err-area')
+        }
+      };
+
+      function clearFieldError(field) {
+        if (!field.input || !field.error) return;
+        field.input.removeAttribute('aria-invalid');
+        field.error.textContent = '';
+      }
+
+      function setFieldError(field, message) {
+        if (!field.input || !field.error) return;
+        field.input.setAttribute('aria-invalid', 'true');
+        field.error.textContent = message;
+      }
+
+      function isValidPhoneOrEmail(value) {
+        var trimmed = value.trim();
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        var digitsOnly = trimmed.replace(/[\s\-()+]/g, '');
+        var phonePattern = /^(03\d{9}|923\d{9}|\d{10,13})$/;
+        return emailPattern.test(trimmed) || phonePattern.test(digitsOnly);
+      }
+
+      Object.keys(fields).forEach(function (key) {
+        var f = fields[key];
+        if (!f.input) return;
+        f.input.addEventListener('input', function () {
+          clearFieldError(f);
+          if (submitError) submitError.textContent = '';
+        });
+        f.input.addEventListener('change', function () {
+          clearFieldError(f);
+          if (submitError) submitError.textContent = '';
+        });
+      });
+
+      function showWaitlistSuccess(nameVal, roleVal, areaVal, contactVal) {
+        if (successCopy) {
+          successCopy.textContent =
+            'Thank you, ' + nameVal + '. Your ' + roleVal.toLowerCase() +
+            ' waitlist request for ' + areaVal + ' is saved. We will contact you at ' + contactVal + ' when we launch your route.';
+        }
+        form.hidden = true;
+        successBox.hidden = false;
+      }
+
+      if (form && successBox) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var firstInvalid = null;
+          if (submitError) submitError.textContent = '';
+
+          var nameVal = fields.name.input.value.trim();
+          var contactVal = fields.contact.input.value.trim();
+          var roleVal = fields.role.input.value;
+          var areaVal = fields.area.input.value.trim();
+
+          if (nameVal.length < 2) {
+            setFieldError(fields.name, 'Please enter your name.');
+            firstInvalid = firstInvalid || fields.name.input;
+          } else {
+            clearFieldError(fields.name);
+          }
+
+          if (!isValidPhoneOrEmail(contactVal)) {
+            setFieldError(fields.contact, 'Enter a valid mobile number (e.g. 0300 1234567) or email address.');
+            firstInvalid = firstInvalid || fields.contact.input;
+          } else {
+            clearFieldError(fields.contact);
+          }
+
+          if (!roleVal) {
+            setFieldError(fields.role, 'Please select how you plan to use RIDEKIN.');
+            firstInvalid = firstInvalid || fields.role.input;
+          } else {
+            clearFieldError(fields.role);
+          }
+
+          if (areaVal.length < 2) {
+            setFieldError(fields.area, 'Enter your neighbourhood or campus area in Karachi.');
+            firstInvalid = firstInvalid || fields.area.input;
+          } else {
+            clearFieldError(fields.area);
+          }
+
+          if (firstInvalid) {
+            firstInvalid.focus();
+            return;
+          }
+
+          if (!WAITLIST_SHEET_URL) {
+            showWaitlistSuccess(nameVal, roleVal, areaVal, contactVal);
+            return;
+          }
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Saving...';
+          }
+
+          fetch(WAITLIST_SHEET_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              timestamp: new Date().toISOString(),
+              name: nameVal,
+              contact: contactVal,
+              role: roleVal,
+              area: areaVal
+            })
+          })
+            .then(function () {
+              showWaitlistSuccess(nameVal, roleVal, areaVal, contactVal);
+            })
+            .catch(function () {
+              if (submitError) {
+                submitError.textContent = 'Could not connect right now. Please check your internet and try again.';
+              }
+            })
+            .finally(function () {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Join the waitlist';
+              }
+            });
+        });
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            form.reset();
+            successBox.hidden = true;
+            form.hidden = false;
+            fields.name.input.focus();
+          });
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         6. PLACEHOLDER PRIVACY & TERMS DIALOG
+         -------------------------------------------------------------------- */
+      var legalDialog = document.getElementById('legal-dialog');
+      var legalTitle = document.getElementById('legal-title');
+      var legalBody = document.getElementById('legal-body');
+      var legalClose = document.getElementById('legal-close');
+      var legalTriggers = document.querySelectorAll('[data-legal]');
+
+      var legalContent = {
+        privacy: {
+          title: 'Privacy policy (prototype)',
+          body: 'This prototype page does not send or store your waitlist details on a server. In the launched RIDEKIN service, CNIC and live location data are used solely for rider verification and active trip safety.'
+        },
+        terms: {
+          title: 'Terms of use (prototype)',
+          body: 'RIDEKIN is a fuel cost-sharing platform for daily commuters, not a commercial taxi service. Car and bike owners recover shared fuel costs only and do not earn profit. Launch pricing is subject to change.'
+        }
+      };
+
+      legalTriggers.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var kind = btn.getAttribute('data-legal');
+          var entry = legalContent[kind];
+          if (!entry || !legalDialog || typeof legalDialog.showModal !== 'function') return;
+          if (legalTitle) legalTitle.textContent = entry.title;
+          if (legalBody) legalBody.textContent = entry.body;
+          legalDialog.showModal();
+        });
+      });
+
+      if (legalClose && legalDialog) {
+        legalClose.addEventListener('click', function () {
+          legalDialog.close();
+        });
+        legalDialog.addEventListener('click', function (event) {
+          if (event.target === legalDialog) {
+            legalDialog.close();
+          }
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         7. GENTLE SCROLL REVEAL (Respects prefers-reduced-motion)
+         -------------------------------------------------------------------- */
+      var reveals = document.querySelectorAll('.reveal');
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+
+        reveals.forEach(function (el) {
+          observer.observe(el);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
